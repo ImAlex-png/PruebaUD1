@@ -1,0 +1,135 @@
+{
+	"info": {
+		"_postman_id": "226c99f6-93de-450e-ad66-f0d899cb5f70",
+		"name": "PruebaUD1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44790000",
+		"_collection_link": "https://ale-9509114.postman.co/workspace/Ale's-Workspace~e4addc9d-b589-480c-89f7-ac278c54c1af/collection/44790000-226c99f6-93de-450e-ad66-f0d899cb5f70?action=share&source=collection_link&creator=44790000"
+	},
+	"item": [
+		{
+			"name": "Todos los registros",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8099/registro",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8099",
+					"path": [
+						"registro"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Modificar mediante ID",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"idRegistro\": 1,\r\n        \"ubicacion\": \"Madrid\",\r\n        \"temperatura\": 18.5,\r\n        \"unidad\": \"CELSIUS\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8099/registro/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8099",
+					"path": [
+						"registro",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Modificar precipitacion",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"idRegistro\": 1,\r\n        \"ubicacion\": \"Madrid\",\r\n        \"temperatura\": 18.5,\r\n        \"unidad\": \"CELSIUS\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8099/registro/4/precipitacion?anterior=4.2&nueva=6.7",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8099",
+					"path": [
+						"registro",
+						"4",
+						"precipitacion"
+					],
+					"query": [
+						{
+							"key": "anterior",
+							"value": "4.2"
+						},
+						{
+							"key": "nueva",
+							"value": "6.7"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Buscar registros por ubicacion y rango fechas",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"idRegistro\": 1,\r\n        \"ubicacion\": \"Madrid\",\r\n        \"temperatura\": 18.5,\r\n        \"unidad\": \"CELSIUS\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8099/registro/buscar?ubicacion=Madrid&inicio=2025-10-01&fin=2025-10-31",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8099",
+					"path": [
+						"registro",
+						"buscar"
+					],
+					"query": [
+						{
+							"key": "ubicacion",
+							"value": "Madrid"
+						},
+						{
+							"key": "inicio",
+							"value": "2025-10-01"
+						},
+						{
+							"key": "fin",
+							"value": "2025-10-31"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
